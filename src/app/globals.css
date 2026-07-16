@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Novaclass Core Palette */
+  --nova-black:     #080808;
+  --nova-obsidian:  #0d0d0d;
+  --nova-carbon:    #141414;
+  --nova-slate:     #1a1a1a;
+  --nova-muted:     #2a2a2a;
+  --nova-border:    rgba(212, 175, 55, 0.18);
+  --nova-border-dim: rgba(255,255,255,0.06);
+
+  /* Gold Scale */
+  --nova-gold:      #D4AF37;
+  --nova-gold-light:#F0D060;
+  --nova-gold-dim:  rgba(212, 175, 55, 0.15);
+  --nova-gold-glow: rgba(212, 175, 55, 0.3);
+
+  /* Whites */
+  --nova-white:     #FFFFFF;
+  --nova-white-80:  rgba(255,255,255,0.8);
+  --nova-white-40:  rgba(255,255,255,0.4);
+  --nova-white-15:  rgba(255,255,255,0.08);
+  --nova-white-6:   rgba(255,255,255,0.04);
+
+  /* Semantic */
+  --nova-success:   #22c55e;
+  --nova-danger:    #ef4444;
+  --nova-info:      #60a5fa;
+}
+
+@theme inline {
+  --color-nova-black:     var(--nova-black);
+  --color-nova-obsidian:  var(--nova-obsidian);
+  --color-nova-carbon:    var(--nova-carbon);
+  --color-nova-slate:     var(--nova-slate);
+  --color-nova-muted:     var(--nova-muted);
+  --color-nova-gold:      var(--nova-gold);
+  --color-nova-gold-light:var(--nova-gold-light);
+  --color-nova-white:     var(--nova-white);
+  --color-nova-success:   var(--nova-success);
+  --color-nova-danger:    var(--nova-danger);
+  --color-nova-info:      var(--nova-info);
+  --font-sans:  'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--nova-black);
+  color: var(--nova-white);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════ */
+/* NOVACLASS GLASSMORPHISM                */
+/* ═══════════════════════════════════════ */
+.glass-dark {
+  background: rgba(20, 20, 20, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--nova-border);
+}
+
+.glass-gold {
+  background: rgba(212, 175, 55, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--nova-border);
+}
+
+.glass-white {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ═══════════════════════════════════════ */
+/* GOLD TEXT GRADIENT                     */
+/* ═══════════════════════════════════════ */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F0D060 0%, #D4AF37 50%, #A07828 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gold-glow {
+  color: var(--nova-gold);
+  text-shadow: 0 0 20px rgba(212,175,55,0.5), 0 0 40px rgba(212,175,55,0.2);
+}
+
+/* ═══════════════════════════════════════ */
+/* NOVA BUTTONS                           */
+/* ═══════════════════════════════════════ */
+.btn-gold {
+  background: linear-gradient(135deg, #F0D060, #D4AF37);
+  color: #080808;
+  font-weight: 900;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 24px rgba(212,175,55,0.25), 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 8px 32px rgba(212,175,55,0.4), 0 2px 8px rgba(0,0,0,0.5);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active { transform: scale(0.96); }
+
+.btn-outline-gold {
+  background: transparent;
+  color: var(--nova-gold);
+  border: 1px solid var(--nova-border);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-gold:hover {
+  background: var(--nova-gold-dim);
+  border-color: var(--nova-gold);
+}
+
+/* ═══════════════════════════════════════ */
+/* STAT CARDS                             */
+/* ═══════════════════════════════════════ */
+.nova-stat-card {
+  background: rgba(20,20,20,0.8);
+  border: 1px solid var(--nova-border);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 0 0.5px rgba(212,175,55,0.1) inset,
+    0 24px 48px rgba(0,0,0,0.5),
+    0 4px 12px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.nova-stat-card:hover {
+  border-color: rgba(212,175,55,0.35);
+  box-shadow:
+    0 0 0 0.5px rgba(212,175,55,0.2) inset,
+    0 32px 64px rgba(0,0,0,0.6),
+    0 0 40px rgba(212,175,55,0.05);
+  transform: translateY(-3px);
+}
+
+/* ═══════════════════════════════════════ */
+/* CLASS CARDS                            */
+/* ═══════════════════════════════════════ */
+.nova-card {
+  background: var(--nova-carbon);
+  border: 1px solid var(--nova-border-dim);
+  border-radius: 2rem;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+}
+
+.nova-card:hover {
+  border-color: var(--nova-border);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.7), 0 0 60px rgba(212,175,55,0.04);
+  transform: translateY(-4px);
+}
+
+/* ═══════════════════════════════════════ */
+/* GOLD SHIMMER ANIMATION                 */
+/* ═══════════════════════════════════════ */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, #D4AF37 0%, #F0D060 40%, #D4AF37 60%, #A07828 100%);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ═══════════════════════════════════════ */
+/* STARS / PARTICLE BACKGROUND            */
+/* ═══════════════════════════════════════ */
+.nova-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(212,175,55,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(212,175,55,0.03) 0%, transparent 60%),
+    var(--nova-black);
+}
+
+.nova-bg-card {
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 120%, rgba(212,175,55,0.06), transparent),
+    var(--nova-obsidian);
+}
+
+/* ═══════════════════════════════════════ */
+/* INPUT / FORM CONTROLS                  */
+/* ═══════════════════════════════════════ */
+.nova-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  color: var(--nova-white);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.nova-input::placeholder { color: rgba(255,255,255,0.2); }
+
+.nova-input:focus {
+  border-color: rgba(212,175,55,0.5);
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.08);
+}
+
+.nova-select {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  color: var(--nova-white);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.25s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.nova-select:focus { border-color: rgba(212,175,55,0.5); }
+.nova-select option { background: #141414; color: #fff; }
+
+/* ═══════════════════════════════════════ */
+/* SEPARATOR / DIVIDER                    */
+/* ═══════════════════════════════════════ */
+.nova-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--nova-border), transparent);
+}
+
+/* ═══════════════════════════════════════ */
+/* SCROLLBAR                              */
+/* ═══════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--nova-obsidian); }
+::-webkit-scrollbar-thumb {
+  background: rgba(212,175,55,0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--nova-gold); }
+
+/* ═══════════════════════════════════════ */
+/* ANIMATIONS                             */
+/* ═══════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.15); }
+  50%       { box-shadow: 0 0 40px rgba(212,175,55,0.35); }
+}
+
+.animate-fade-up { animation: fadeUp 0.5s ease-out forwards; }
+.animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+.animate-in      { animation: fadeUp 0.5s ease-out forwards; }
+.animate-gold-pulse { animation: goldPulse 2.5s ease-in-out infinite; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-5px); }
+  75%       { transform: translateX(5px); }
+}
+.animate-shake { animation: shake 0.4s ease-in-out; }
+
+/* ═══════════════════════════════════════ */
+/* PROSE (Markdown)                       */
+/* ═══════════════════════════════════════ */
+.prose { max-width: none; }
+.prose strong  { color: var(--nova-gold); font-weight: 800; }
+.prose em      { color: var(--nova-white-80); font-style: italic; }
+.prose p       { margin-bottom: 1.25em; line-height: 1.8; color: rgba(255,255,255,0.6); font-size: 1rem; }
+.prose ul, .prose ol { padding-left: 1.5em; margin-bottom: 1.25em; }
+.prose li      { margin-bottom: 0.5em; color: rgba(255,255,255,0.6); }
+.prose h1,.prose h2,.prose h3,.prose h4 { color: var(--nova-white); font-weight: 900; margin-bottom: 0.75em; margin-top: 1.5em; }
+.prose h1      { font-size: 2rem; }
+.prose h2      { font-size: 1.5rem; }
+.prose h3      { font-size: 1.25rem; }
+.prose code    { background: rgba(212,175,55,0.1); border: 1px solid var(--nova-border); border-radius: 6px; padding: 2px 6px; font-size: 0.85em; color: var(--nova-gold-light); }
+.prose a       { color: var(--nova-gold); text-decoration: underline; font-weight: 600; }
